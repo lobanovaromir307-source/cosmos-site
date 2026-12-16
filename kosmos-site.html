@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b22">
+<title>Космос — исследуй Вселенную</title>
+<style>
+:root{--bg:#07091b;--panel:#111632;--text:#f4f6ff;--muted:#b8c1e8;--accent:#8b7cff;--cyan:#65d9ff;--line:#ffffff1b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#20245b 0,transparent 38%),radial-gradient(ellipse at 90% 25%,#182d55 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 80px 110px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 150px 70px,#b8c8ff 98%,transparent);background-size:190px 150px;z-index:-1}
+a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:10;background:#080b22df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:900;letter-spacing:.5px;font-size:1.15rem}.logo span{color:var(--cyan)}
+nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:.9rem;color:var(--muted)}nav a:hover{color:white}
+.hero{max-width:1100px;margin:auto;padding:76px 20px 65px;min-height:430px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
+.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1.02;margin:12px 0 18px;letter-spacing:-2px}
+.gradient{background:linear-gradient(90deg,#fff,#a8a0ff,#6de0ff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.08rem;color:var(--muted);max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:linear-gradient(110deg,#8172ff,#3bbde8);color:#080b22;cursor:pointer;box-shadow:0 8px 28px #5a70ff38}.btn.secondary{background:#ffffff12;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.orbit{width:min(310px,75vw);aspect-ratio:1;border:1px solid #8b7cff66;border-radius:50%;margin:auto;position:relative;display:grid;place-items:center;box-shadow:0 0 65px #695dff26,inset 0 0 55px #695dff1c;animation:float 6s ease-in-out infinite}
+.sun{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffb45b 45%,#e45b9a 75%);box-shadow:0 0 55px #ffb45b99}.planet{position:absolute;width:18px;height:18px;border-radius:50%;background:#75dfff;top:13%;left:20%;box-shadow:0 0 20px #75dfff}.orbit:after{content:"";position:absolute;inset:13%;border:1px dashed #ffffff50;border-radius:50%;transform:rotate(-25deg)}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+section{max-width:1100px;margin:0 auto;padding:38px 20px;scroll-margin-top:78px}.section-head{margin-bottom:22px}.section-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 5px}.section-head p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#171e40ed,#0e1430ed);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 12px 35px #0002;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#8b7cff88}
+.card h3{margin:8px 0 5px;font-size:1.15rem}.card p{color:var(--muted);margin:0;font-size:.94rem}.planet-icon{height:112px;display:grid;place-items:center;font-size:4.5rem;filter:drop-shadow(0 0 17px #7b8cff55)}
+.tag{display:inline-block;font-size:.75rem;color:#a9eaff;background:#65d9ff18;border:1px solid #65d9ff35;padding:4px 9px;border-radius:99px}
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fact{text-align:center;padding:18px 12px}.fact strong{display:block;font-size:1.65rem;color:var(--cyan)}.fact span{font-size:.85rem;color:var(--muted)}
+.wide{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mission{display:flex;gap:14px;align-items:flex-start}.mission-icon{font-size:2rem}
+.quiz{max-width:720px}.question{font-size:1.15rem;font-weight:800;margin:10px 0 14px}.answers{display:grid;gap:9px}.answer{width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff0b;color:var(--text);font:inherit;cursor:pointer}.answer:hover{background:#8172ff28;border-color:#8b7cff}.answer.correct{border-color:#57d99a;background:#57d99a1c}.answer.wrong{border-color:#ff7777;background:#ff77771c}
+#feedback{min-height:28px;color:var(--muted);margin:12px 0}footer{text-align:center;padding:35px 20px;color:var(--muted);border-top:1px solid var(--line);margin-top:35px}.small{font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:52px}.lead{margin:auto}.actions{justify-content:center}.orbit{width:230px}.grid{grid-template-columns:repeat(2,1fr)}.fact-grid{grid-template-columns:repeat(2,1fr)}.wide{grid-template-columns:1fr}nav{gap:9px}nav a{font-size:.78rem}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.nav{align-items:flex-start}.logo{font-size:1rem}nav{max-width:220px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="#top">🌌 КОСМОС<span>.</span></a><nav><a href="#planets">Планеты</a><a href="#galaxies">Галактики</a><a href="#missions">Миссии</a><a href="#quiz">Викторина</a></nav></div></header>
+<main id="top">
+<div class="hero"><div><div class="eyebrow">Твоя экспедиция начинается здесь</div><h1>Открой <span class="gradient">Вселенную</span></h1><p class="lead">От ближайших планет до далёких галактик — изучай удивительные места космоса, узнавай факты и проверяй свои знания.</p><div class="actions"><a class="btn" href="#planets">Начать исследование</a><a class="btn secondary" href="#quiz">Проверить знания</a></div></div><div class="orbit" aria-label="Декоративная модель космической орбиты"><div class="sun"></div><div class="planet"></div></div></div>
+<section id="planets"><div class="section-head"><div class="eyebrow">Солнечная система</div><h2>Наши планеты 🪐</h2><p>Восемь миров, и каждый совершенно особенный.</p></div><div class="grid">
+<article class="card"><div class="planet-icon">☿️</div><span class="tag">Ближе всех к Солнцу</span><h3>Меркурий</h3><p>Самая маленькая планета Солнечной системы. Из-за почти отсутствующей атмосферы температура там сильно меняется.</p></article>
+<article class="card"><div class="planet-icon">♀️</div><span class="tag">Самая горячая</span><h3>Венера</h3><p>Плотная атмосфера удерживает тепло. Поверхность Венеры горячее, чем у Меркурия.</p></article>
+<article class="card"><div class="planet-icon">🌍</div><span class="tag">Наш дом</span><h3>Земля</h3><p>Пока это единственный известный нам мир, на котором существует жизнь. Большую часть поверхности занимает вода.</p></article>
+<article class="card"><div class="planet-icon">🔴</div><span class="tag">Красная планета</span><h3>Марс</h3><p>На Марсе есть гигантские вулканы, древние долины и полярные шапки. Его исследуют роботы-марсоходы.</p></article>
+<article class="card"><div class="planet-icon">🟠</div><span class="tag">Газовый гигант</span><h3>Юпитер</h3><p>Крупнейшая планета системы. На нём бушует Большое красное пятно — огромный атмосферный вихрь.</p></article>
+<article class="card"><div class="planet-icon">🪐</div><span class="tag">Знаменитые кольца</span><h3>Сатурн</h3><p>Его кольца состоят из множества частиц льда и камня. Сатурн тоже является газовым гигантом.</p></article>
+<article class="card"><div class="planet-icon">🔵</div><span class="tag">Ледяной гигант</span><h3>Уран</h3><p>Уран вращается почти «лёжа на боку». Его голубовато-зелёный оттенок связан с метаном в атмосфере.</p></article>
+<article class="card"><div class="planet-icon">🔷</div><span class="tag">Сильные ветры</span><h3>Нептун</h3><p>Самая дальняя от Солнца планета. В его атмосфере дуют очень быстрые ветры.</p></article>
+<article class="card"><div class="planet-icon">🌑</div><span class="tag">Карликовая планета</span><h3>Плутон</h3><p>Плутон не входит в список восьми планет, но остаётся интересным карликовым миром пояса Койпера.</p></article>
+</div></section>
+<section id="galaxies"><div class="section-head"><div class="eyebrow">Далёкие миры</div><h2>Галактики и загадки</h2><p>Звёзды собираются в огромные системы — галактики.</p></div><div class="wide">
+<article class="card"><div class="planet-icon">🌌</div><h3>Млечный Путь</h3><p>Это галактика, в которой находится Солнечная система. Она содержит огромное количество звёзд, газа и пыли. С Земли её светлая полоса видна на тёмном небе вдали от городских огней.</p></article>
+<article class="card"><div class="planet-icon">🌀</div><h3>Галактика Андромеды</h3><p>Большая спиральная галактика — одна из ближайших к Млечному Пути крупных галактик. При очень тёмном небе её можно заметить без телескопа как слабое размытое пятнышко.</p></article>
+<article class="card"><div class="planet-icon">🕳️</div><h3>Чёрные дыры</h3><p>Области пространства с настолько сильной гравитацией, что за определённой границей даже свет не может выбраться наружу. Учёные изучают их по влиянию на окружающее вещество.</p></article>
+<article class="card"><div class="planet-icon">✨</div><h3>Туманности</h3><p>Огромные облака газа и пыли. В некоторых из них рождаются новые звёзды, а другие остаются после завершения жизни звёзд.</p></article>
+</div></section>
+<section><div class="section-head"><div class="eyebrow">Масштабы космоса</div><h2>Несколько впечатляющих фактов</h2></div><div class="fact-grid"><div class="card fact"><strong>8</strong><span>планет вокруг Солнца</span></div><div class="card fact"><strong>1</strong><span>звезда в нашей системе — Солнце</span></div><div class="card fact"><strong>~300 000</strong><span>км/с — скорость света в вакууме</span></div><div class="card fact"><strong>13,8 млрд</strong><span>лет — примерный возраст Вселенной</span></div></div></section>
+<section id="missions"><div class="section-head"><div class="eyebrow">Люди исследуют космос</div><h2>Космические миссии 🚀</h2><p>Аппараты и телескопы помогают узнавать то, что невозможно увидеть с Земли.</p></div><div class="grid">
+<article class="card mission"><div class="mission-icon">🛰️</div><div><h3>«Вояджер-1»</h3><p>Автоматический аппарат, запущенный в 1977 году. Он исследовал внешние планеты и продолжает путь в межзвёздном пространстве.</p></div></article>
+<article class="card mission"><div class="mission-icon">🔭</div><div><h3>Телескоп «Джеймс Уэбб»</h3><p>Космическая обсерватория, которая наблюдает Вселенную в инфракрасном диапазоне и изучает далёкие галактики и атмосферы экзопланет.</p></div></article>
+<article class="card mission"><div class="mission-icon">🤖</div><div><h3>Марсоход Perseverance</h3><p>Робот NASA исследует Марс, изучает геологию и собирает образцы пород для возможного будущего возвращения на Землю.</p></div></article>
+</div></section>
+<section id="quiz"><div class="section-head"><div class="eyebrow">Мини-испытание</div><h2>Космическая викторина 🧠</h2><p>Ответь на пять вопросов и узнай свой результат.</p></div><div class="card quiz"><div class="small" id="progress">Вопрос 1 из 5</div><div class="question" id="question">Какая планета самая большая в Солнечной системе?</div><div class="answers" id="answers"></div><div id="feedback" aria-live="polite"></div><button class="btn" id="next" style="display:none">Следующий вопрос</button><div id="result" style="display:none"></div></div></section>
+</main>
+<footer><div>🌌 <strong>КОСМОС.</strong> — исследуй больше, удивляйся чаще.</div><div class="small">Учебный познавательный сайт. Продолжай смотреть на звёзды!</div></footer>
+<script>
+const quiz=[
+{q:"Какая планета самая большая в Солнечной системе?",a:["Земля","Юпитер","Сатурн","Нептун"],c:1,e:"Юпитер — крупнейшая планета Солнечной системы."},
+{q:"На какой планете находится самая высокая известная гора Солнечной системы?",a:["Марс","Венера","Меркурий","Уран"],c:0,e:"На Марсе находится гора Олимп — гигантский вулкан."},
+{q:"Как называется наша галактика?",a:["Андромеда","Большое Магелланово Облако","Млечный Путь","Сомбреро"],c:2,e:"Солнечная система находится в галактике Млечный Путь."},
+{q:"Что изучает космический телескоп «Джеймс Уэбб»?",a:["Только Луну","Вселенную в инфракрасном диапазоне","Только Солнце","Океаны Земли"],c:1,e:"«Джеймс Уэбб» наблюдает космос в инфракрасном диапазоне."},
+{q:"Сколько планет в Солнечной системе?",a:["7","8","9","10"],c:1,e:"Официально выделяют восемь планет. Плутон относится к карликовым планетам."}
+];
+let index=0,score=0,locked=false;
+const qEl=document.getElementById("question"),aEl=document.getElementById("answers"),fEl=document.getElementById("feedback"),nEl=document.getElementById("next"),pEl=document.getElementById("progress"),rEl=document.getElementById("result");
+function showQuestion(){locked=false;let item=quiz[index];pEl.textContent=`Вопрос ${index+1} из ${quiz.length}`;qEl.textContent=item.q;fEl.textContent="";nEl.style.display="none";aEl.innerHTML="";item.a.forEach((answer,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=answer;b.onclick=()=>choose(i,b);aEl.appendChild(b)});}
+function choose(i,button){if(locked)return;locked=true;let item=quiz[index],buttons=[...aEl.children];buttons[item.c].classList.add("correct");if(i===item.c){score++;fEl.textContent="Верно! "+item.e}else{button.classList.add("wrong");fEl.textContent="Не совсем. "+item.e}nEl.textContent=index===quiz.length-1?"Узнать результат":"Следующий вопрос";nEl.style.display="inline-block";}
+nEl.onclick=()=>{index++;if(index<quiz.length){showQuestion()}else{pEl.textContent="Викторина завершена";qEl.textContent="Твой результат:";aEl.innerHTML="";fEl.textContent="";nEl.style.display="none";rEl.style.display="block";rEl.innerHTML=`<h2 style="color:var(--cyan);font-size:2rem">${score} из ${quiz.length}</h2><p>${score===5?"Невероятно! Ты настоящий исследователь космоса!":score>=3?"Отличный результат! Ты хорошо знаешь космос.":"Хорошее начало! Продолжай изучать Вселенную."}</p><button class="btn" onclick="restart()">Пройти ещё раз</button>`;}};
+function restart(){index=0;score=0;rEl.style.display="none";showQuestion()}showQuestion();
+</script>
+</body></html>
