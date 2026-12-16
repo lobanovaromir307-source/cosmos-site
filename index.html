@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Космос — путешествие по Вселенной</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:#f4f5ff;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(180deg,#050817,#101b3b,#080d20);
+}
+header{
+ text-align:center;padding:65px 20px 45px;
+ background:radial-gradient(ellipse at top,#263c83,#101735 65%,transparent);
+}
+h1{font-size:clamp(36px,8vw,65px);margin:0 0 15px}
+header p{font-size:18px;color:#c5d2ff}
+nav{
+ position:sticky;top:0;z-index:5;
+ background:#080d20eF;padding:15px;
+ display:flex;justify-content:center;gap:20px;flex-wrap:wrap;
+}
+nav a{color:#b8c9ff;text-decoration:none;font-weight:bold}
+nav a:hover{color:white}
+main{max-width:1100px;margin:auto;padding:20px}
+section{padding:35px 0}
+h2{font-size:30px;color:#a9bcff}
+.intro{text-align:center;font-size:18px;line-height:1.7;color:#d5dcff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{
+ background:linear-gradient(145deg,#1c2850,#101831);
+ border:1px solid #354675;border-radius:18px;
+ padding:20px;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:#91aaff}
+.emoji{font-size:45px}
+.card h3{color:#c3d0ff}
+.card p{line-height:1.6;color:#d0d7ed}
+.fact{
+ padding:25px;border-radius:18px;
+ background:linear-gradient(110deg,#263e83,#512b82);
+ line-height:1.7;
+}
+button{
+ background:#718cff;color:white;border:0;
+ padding:13px 22px;border-radius:12px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#536fe0}
+#question{font-size:20px;line-height:1.5}
+#answers{display:grid;gap:10px;margin:20px 0}
+#answers button{text-align:left;background:#293963}
+#answers button:hover{background:#465e9c}
+footer{text-align:center;padding:35px;color:#9eadd5}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌌 КОСМОС</h1>
+<p>Большое путешествие по бескрайней Вселенной</p>
+</header>
+
+<nav>
+<a href="#planets">Планеты</a>
+<a href="#galaxies">Галактики</a>
+<a href="#missions">Миссии</a>
+<a href="#facts">Факты</a>
+<a href="#quiz">Викторина</a>
+</nav>
+
+<main>
+<section>
+<h2>Добро пожаловать во Вселенную!</h2>
+<p class="intro">
+Космос — огромное пространство, в котором находятся звёзды,
+планеты, галактики, туманности и множество других удивительных объектов.
+Человечество изучает его уже много веков, но мы всё ещё знаем далеко не всё!
+</p>
+</section>
+
+<section id="planets">
+<h2>🪐 Планеты Солнечной системы</h2>
+<div class="grid">
+<div class="card"><div class="emoji">☿️</div><h3>Меркурий</h3><p>Самая близкая к Солнцу планета. На ней почти нет атмосферы, а температура сильно меняется.</p></div>
+<div class="card"><div class="emoji">🟡</div><h3>Венера</h3><p>Очень горячая планета с плотной атмосферой. Её часто называют сестрой Земли.</p></div>
+<div class="card"><div class="emoji">🌍</div><h3>Земля</h3><p>Наш дом! Единственная известная планета, на которой существует жизнь.</p></div>
+<div class="card"><div class="emoji">🔴</div><h3>Марс</h3><p>Красная планета. Учёные исследуют её с помощью специальных роботов.</p></div>
+<div class="card"><div class="emoji">🟠</div><h3>Юпитер</h3><p>Самая большая планета Солнечной системы. На нём бушует огромный шторм — Большое красное пятно.</p></div>
+<div class="card"><div class="emoji">🪐</div><h3>Сатурн</h3><p>Знаменит своими красивыми кольцами, состоящими из льда и камней.</p></div>
+<div class="card"><div class="emoji">🔵</div><h3>Уран</h3><p>Ледяной гигант, который вращается практически лёжа на боку.</p></div>
+<div class="card"><div class="emoji">💙</div><h3>Нептун</h3><p>Самая далёкая от Солнца планета. Там дуют очень сильные ветры.</p></div>
+<div class="card"><div class="emoji">🌑</div><h3>Плутон</h3><p>Карликовая планета за орбитой Нептуна. Раньше его считали девятой планетой.</p></div>
+</div>
+</section>
+
+<section id="galaxies">
+<h2>✨ Галактики и загадки Вселенной</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🌌</div><h3>Млечный Путь</h3><p>Галактика, в которой находится наша Солнечная система. В ней сотни миллиардов звёзд.</p></div>
+<div class="card"><div class="emoji">🌠</div><h3>Андромеда</h3><p>Большая спиральная галактика, расположенная за пределами Млечного Пути.</p></div>
+<div class="card"><div class="emoji">🕳️</div><h3>Чёрные дыры</h3><p>Объекты с настолько сильной гравитацией, что даже свет не может покинуть их пределы.</p></div>
+<div class="card"><div class="emoji">☁️</div><h3>Туманности</h3><p>Огромные облака газа и пыли, в которых могут рождаться новые звёзды.</p></div>
+</div>
+</section>
+
+<section id="missions">
+<h2>🚀 Космические миссии</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🛰️</div><h3>Вояджер-1</h3><p>Космический аппарат NASA, запущенный в 1977 году. Он отправился далеко за пределы планетной области Солнечной системы.</p></div>
+<div class="card"><div class="emoji">🔭</div><h3>Телескоп Джеймса Уэбба</h3><p>Космический телескоп, который наблюдает далёкие галактики, звёзды и планеты.</p></div>
+<div class="card"><div class="emoji">🤖</div><h3>Персеверанс</h3><p>Марсоход NASA, который исследует поверхность Марса и собирает научные данные.</p></div>
+</div>
+</section>
+
+<section id="facts">
+<h2>🤯 Интересные факты</h2>
+<div class="fact">
+<p>⭐ Солнце настолько большое, что внутри него поместилось бы около миллиона планет размером с Землю.</p>
+<p>🌙 Луна постепенно удаляется от Земли.</p>
+<p>💫 Свет от Солнца добирается до Земли примерно за 8 минут 20 секунд.</p>
+<p>🪐 На Сатурне и Юпитере бывают необычные атмосферные явления.</p>
+<p>🌌 Вселенная расширяется, и далёкие галактики в среднем удаляются друг от друга.</p>
+</div>
+</section>
+
+<section id="quiz">
+<h2>🧠 Проверь свои знания!</h2>
+<div class="card">
+<p id="question"></p>
+<div id="answers"></div>
+<p id="result"></p>
+<button onclick="restart()">Начать заново</button>
+</div>
+</section>
+</main>
+
+<footer>
+<p>🌌 КОСМОС — исследуй неизведанное!</p>
+<p>Создано с интересом к науке и Вселенной 🚀</p>
+</footer>
+
+<script>
+const questions=[
+{q:"Какая планета самая большая?",a:["Земля","Юпитер","Марс"],c:1},
+{q:"На какой планете мы живём?",a:["Венера","Сатурн","Земля"],c:2},
+{q:"Как называется наша галактика?",a:["Андромеда","Млечный Путь","Орион"],c:1},
+{q:"Какая планета известна своими кольцами?",a:["Сатурн","Меркурий","Марс"],c:0},
+{q:"Как называется спутник Земли?",a:["Фобос","Луна","Европа"],c:1}
+];
+let current=0,score=0,finished=false;
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("question").textContent=
+ "Вопрос "+(current+1)+" из "+questions.length+": "+q.q;
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.textContent=answer;
+  b.onclick=()=>choose(i);
+  box.appendChild(b);
+ });
+ document.getElementById("result").textContent="";
+}
+function choose(i){
+ if(finished)return;
+ if(i===questions[current].c)score++;
+ current++;
+ if(current<questions.length)showQuestion();
+ else{
+  finished=true;
+  document.getElementById("question").textContent="Викторина завершена!";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("result").textContent=
+   "Твой результат: "+score+" из "+questions.length+"!";
+ }
+}
+function restart(){
+ current=0;score=0;finished=false;showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
